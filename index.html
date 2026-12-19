@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mensive Tanggal 20 • Laut &amp; Kucing</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #67d0f7 0%, #1b72b3 52%, #062340 100%);
+      color: #f4fbff;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      transition: background 0.65s ease;
+    }
+
+    body.sea-mid { background: linear-gradient(180deg, #48b8eb 0%, #115288 55%, #04182e 100%); }
+    body.sea-bright { background: linear-gradient(180deg, #82e3ff 0%, #1f7ec0 50%, #062847 100%); }
+    body.sea-deep { background: linear-gradient(180deg, #3295cc 0%, #0c406d 55%, #031224 100%); }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes transFlash {
+      0% { opacity: 0; transform: scale(1.02); filter: brightness(1.55); }
+      100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+    }
+
+    @keyframes transFloat {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes transWind {
+      0% { opacity: 0; transform: translateX(30px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes catBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+
+    @keyframes catHop {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-10px) scale(1.04); }
+    }
+
+    @keyframes catSad {
+      0%, 100% { transform: translateY(3px) rotate(-1.5deg); }
+      50% { transform: translateY(6px) rotate(1.5deg); }
+    }
+
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(14deg); }
+    }
+
+    @keyframes heartRise {
+      0% { transform: translateY(8px) scale(0.8); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: translateY(-22px) scale(1.1); opacity: 0; }
+    }
+
+    @keyframes sparkleTwinkle {
+      0%, 100% { transform: scale(0.75); opacity: 0.35; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: rgba(6, 28, 53, 0.9);
+      border: 1px solid rgba(164, 237, 255, 0.36);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 22px 48px rgba(2, 14, 28, 0.56);
+      animation: floatCard 5s ease-in-out infinite;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: #cbeeff;
+    }
+
+    .pill {
+      background: rgba(130, 227, 255, 0.16);
+      border: 1px solid rgba(164, 237, 255, 0.3);
+      color: #b4f1ff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .panel {
+      background: rgba(4, 19, 36, 0.8);
+      border: 1px solid rgba(164, 237, 255, 0.24);
+      border-radius: 18px;
+      padding: 18px;
+      min-height: 255px;
+    }
+
+    .anim-flash { animation: transFlash 0.5s ease; }
+    .anim-float { animation: transFloat 0.52s ease; }
+    .anim-wind { animation: transWind 0.52s ease; }
+
+    h1, h2 { color: #a4ebff; margin-bottom: 6px; font-size: 1.25rem; }
+    .sub { color: #d6f3ff; font-size: 0.86rem; margin-bottom: 12px; }
+    .copy { font-size: 0.94rem; line-height: 1.72; color: #f4fbff; margin-top: 12px; }
+
+    .scene-box {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 14px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #126299 0%, #083259 68%, #041a32 100%);
+      border: 1px solid rgba(164, 237, 255, 0.3);
+      overflow: hidden;
+    }
+
+    .trinket {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .t-heart-1 { top: 10px; left: 46%; font-size: 0.95rem; color: #ff9ebb; animation: heartRise 2.4s ease-in-out infinite; }
+    .t-heart-2 { top: 16px; right: 20%; font-size: 0.8rem; color: #ffd1e0; animation: heartRise 2.9s ease-in-out 0.7s infinite; }
+    .t-star-1 { top: 12px; left: 12%; font-size: 0.85rem; color: #b8f2ff; animation: sparkleTwinkle 2s ease-in-out infinite; }
+    .t-star-2 { top: 14px; right: 10%; font-size: 0.8rem; color: #e2faff; animation: sparkleTwinkle 2.5s ease-in-out 0.6s infinite; }
+    .t-shell-1 { bottom: 6px; left: 10%; font-size: 0.82rem; color: #9ee8ff; opacity: 0.85; }
+    .t-shell-2 { bottom: 6px; right: 11%; font-size: 0.82rem; color: #9ee8ff; opacity: 0.85; }
+
+    .cat-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .cat-bob { animation: catBob 2.3s ease-in-out infinite; }
+    .cat-hop { animation: catHop 1.15s ease-in-out infinite; }
+    .cat-sad { animation: catSad 2.1s ease-in-out infinite; }
+
+    .cat-svg {
+      width: 78px;
+      height: 78px;
+      overflow: visible;
+    }
+
+    .tail-group {
+      transform-origin: 58px 54px;
+      animation: tailWag 1.8s ease-in-out infinite;
+    }
+
+    .choices { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+    .status-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(130, 227, 255, 0.14);
+      border: 1px solid rgba(164, 237, 255, 0.25);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.12s ease;
+    }
+
+    button:active { transform: scale(0.97); }
+    .btn-primary { background: #38a3d8; color: #04172b; }
+    .btn-primary:hover { background: #7be0ff; }
+    .btn-sec {
+      background: rgba(255, 255, 255, 0.09);
+      color: #f4fbff;
+      border: 1px solid rgba(164, 237, 255, 0.3);
+    }
+    .btn-sec:hover { background: rgba(255, 255, 255, 0.16); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top-bar">
+      <span class="pill">TANGGAL 20 • LAUT &amp; KUCING</span>
+      <span id="pageLabel">Halaman 1 / 8</span>
+    </div>
+
+    <div class="panel anim-flash" id="panel"></div>
+
+    <div class="controls">
+      <button class="btn-sec" id="bgmBtn" onclick="toggleBgm()">Backsound: Off</button>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-sec" onclick="go(-1)">Sebelumnya</button>
+        <button class="btn-primary" onclick="go(1)">Berikutnya</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const panel = document.getElementById("panel");
+    const pageLabel = document.getElementById("pageLabel");
+    const totalPages = 8;
+    let page = 0;
+    let mood = "neutral";
+    let moodMsg = "Pilih salah satu tombol di atas ya.";
+    let wishText = "Semoga hari-hari ke depan selalu tenang dan seru.";
+    const transitions = ["anim-flash", "anim-float", "anim-wind"];
+
+    function applyAnimClass(cls) {
+      panel.classList.remove("anim-flash", "anim-float", "anim-wind");
+      void panel.offsetWidth;
+      panel.classList.add(cls);
+    }
+
+    function applyBg(idx) {
+      document.body.classList.remove("sea-mid", "sea-bright", "sea-deep");
+      if (idx === 1 || idx === 4) document.body.classList.add("sea-mid");
+      else if (idx === 2 || idx === 6) document.body.classList.add("sea-bright");
+      else if (idx === 3 || idx === 5 || idx === 7) document.body.classList.add("sea-deep");
+    }
+
+    function catSvg(furColor, earInner, state = "calm") {
+      let eyes = `
+        <circle cx="33" cy="39" r="3" fill="#06213b"/>
+        <circle cx="47" cy="39" r="3" fill="#06213b"/>
+        <circle cx="34" cy="38" r="1.1" fill="#ffffff"/>
+        <circle cx="48" cy="38" r="1.1" fill="#ffffff"/>
+      `;
+      let mouth = `
+        <path d="M38 45 Q40 48 42 45" stroke="#06213b" stroke-width="2" fill="none" stroke-linecap="round"/>
+      `;
+
+      if (state === "happy") {
+        eyes = `
+          <path d="M30 39 Q33 35 36 39" stroke="#06213b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M44 39 Q47 35 50 39" stroke="#06213b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        `;
+        mouth = `
+          <path d="M36 45 Q40 50 44 45 Z" fill="#ff8fab"/>
+        `;
+      } else if (state === "sad") {
+        eyes = `
+          <circle cx="33" cy="40" r="2.8" fill="#06213b"/>
+          <circle cx="47" cy="40" r="2.8" fill="#06213b"/>
+          <path d="M31 44 L31 48" stroke="#8ce4ff" stroke-width="1.8" stroke-linecap="round"/>
+        `;
+        mouth = `
+          <path d="M37 48 Q40 44 43 48" stroke="#06213b" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `;
+      }
+
+      return `
+        <svg class="cat-svg" viewBox="0 0 80 78" aria-hidden="true">
+          <g class="tail-group">
+            <path d="M56 54 Q72 46 68 30" stroke="${furColor}" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+          <ellipse cx="40" cy="56" rx="17" ry="13" fill="${furColor}"/>
+          <circle cx="40" cy="39" r="17" fill="${furColor}"/>
+          <polygon points="25,28 22,13 34,23" fill="${furColor}"/>
+          <polygon points="26,26 24,17 32,23" fill="${earInner}"/>
+          <polygon points="55,28 58,13 46,23" fill="${furColor}"/>
+          <polygon points="54,26 56,17 48,23" fill="${earInner}"/>
+          ${eyes}
+          <ellipse cx="28" cy="43" rx="3.5" ry="2" fill="#ff9ebb" opacity="0.7"/>
+          <ellipse cx="52" cy="43" rx="3.5" ry="2" fill="#ff9ebb" opacity="0.7"/>
+          <polygon points="38.5,43 41.5,43 40,45" fill="#ff8fab"/>
+          ${mouth}
+        </svg>
+      `;
+    }
+
+    function sceneHtml(leftFur, leftInner, rightFur, rightInner, state = "calm") {
+      const animCls = state === "happy" ? "cat-hop" : (state === "sad" ? "cat-sad" : "cat-bob");
+      return `
+        <div class="scene-box">
+          <span class="trinket t-star-1">✦</span>
+          <span class="trinket t-heart-1">♥</span>
+          <span class="trinket t-heart-2">♡</span>
+          <span class="trinket t-star-2">✦</span>
+          <div class="cat-wrap ${animCls}">${catSvg(leftFur, leftInner, state)}</div>
+          <div class="cat-wrap ${animCls}">${catSvg(rightFur, rightInner, state)}</div>
+          <span class="trinket t-shell-1">🐚</span>
+          <span class="trinket t-shell-2">🫧</span>
+        </div>
+      `;
+    }
+
+    function renderPage() {
+      applyBg(page);
+      pageLabel.textContent = `Halaman ${page + 1} / ${totalPages}`;
+
+      if (page === 0) {
+        panel.innerHTML = `
+          <h1>Happy Mensive Tanggal 20</h1>
+          <p class="sub">Halaman 1 • Laut biru &amp; kucing gemas</p>
+          ${sceneHtml("#f5f9ff", "#ffb3c6", "#9ad8ff", "#ffccd5", "calm")}
+          <p class="copy">Selamat mensive tanggal 20. Dua kucing kecil ditemani bintang, hati, dan suasana laut biru menyambut di halaman awal.</p>
+        `;
+      } else if (page === 1) {
+        panel.innerHTML = `
+          <h2>Kata-Kata Untuk Kamu</h2>
+          <p class="sub">Halaman 2 • Cerita &amp; rasa sayang</p>
+          ${sceneHtml("#e8f6ff", "#ffb3c6", "#7cc6fe", "#ffccd5", "calm")}
+          <p class="copy">Happy mensive tanggal 20 ya. Makasih udah selalu perhatian, sabar, nggak pernah marah sedikitpun, dan mau nurunin ego. Semoga hari-harinya selalu hangat dan bikin tenang.</p>
+        `;
+      } else if (page === 2) {
+        const st = mood === "tidak" ? "sad" : (mood === "iya" || mood === "peluk" ? "happy" : "calm");
+        panel.innerHTML = `
+          <h2>Pilihan Buat Kamu</h2>
+          <p class="sub">Halaman 3 • Coba pilih salah satu</p>
+          ${sceneHtml("#f5f9ff", "#ffb3c6", "#9ad8ff", "#ffccd5", st)}
+          <div class="choices">
+            <button class="btn-primary" onclick="choose('iya')">Iya</button>
+            <button class="btn-sec" onclick="choose('tidak')">Tidak</button>
+            <button class="btn-sec" onclick="choose('peluk')">Peluk</button>
+            <button class="btn-sec" onclick="choose('santai')">Santai</button>
+          </div>
+          <div class="status-box">${moodMsg}</div>
+        `;
+      } else if (page === 3) {
+        panel.innerHTML = `
+          <h2>Suasana Tepian Laut</h2>
+          <p class="sub">Halaman 4 • Biru muda &amp; biru tua</p>
+          ${sceneHtml("#b8ecff", "#ffccd5", "#62b6cb", "#ffb3c6", "calm")}
+          <p class="copy">Seperti ombak yang datang pelan ke pantai, semoga rasa nyaman dan perhatian kecil selalu terasa di setiap hari.</p>
+        `;
+      } else if (page === 4) {
+        panel.innerHTML = `
+          <h2>Hal Yang Selalu Diingat</h2>
+          <p class="sub">Halaman 5 • Printilan kecil</p>
+          ${sceneHtml("#ffffff", "#ffb3c6", "#89c2d9", "#ffccd5", "happy")}
+          <p class="copy">Dari obrolan ringan sampai sikap sabar yang selalu dijaga, hal-hal kecil itu bikin suasana tetap manis.</p>
+        `;
+      } else if (page === 5) {
+        panel.innerHTML = `
+          <h2>Pengingat Santai</h2>
+          <p class="sub">Halaman 6 • Cek kondisi hari ini</p>
+          ${sceneHtml("#cae9ff", "#ffccd5", "#5fa8d3", "#ffb3c6", "calm")}
+          <p class="copy">Kalau lagi padat atau capek, jangan lupa minum air putih, makan teratur, dan kasih jeda istirahat sebentar.</p>
+          <div class="choices">
+            <button class="btn-primary" onclick="setWish('Sudah minum & istirahat sedikit.')">Sudah Cek</button>
+            <button class="btn-sec" onclick="setWish('Lagi butuh rebahan dan tenang dulu.')">Butuh Rehat</button>
+          </div>
+          <div class="status-box">${wishText}</div>
+        `;
+      } else if (page === 6) {
+        panel.innerHTML = `
+          <h2>Harapan Ke Depan</h2>
+          <p class="sub">Halaman 7 • Langkah bersama</p>
+          ${sceneHtml("#eefaff", "#ffb3c6", "#72efdd", "#ffccd5", "happy")}
+          <p class="copy">Semoga ke depannya tetap bisa saling dengerin, saling jaga, dan ngobrol dengan nyaman tanpa saling memendam.</p>
+        `;
+      } else {
+        panel.innerHTML = `
+          <h2>Penutup Mensive</h2>
+          <p class="sub">Halaman 8 • Sampai jumpa lagi</p>
+          ${sceneHtml("#f5f9ff", "#ffb3c6", "#9ad8ff", "#ffccd5", "happy")}
+          <p class="copy">Terima kasih sudah membuka sampai halaman terakhir. Gunakan tombol Sebelumnya atau Berikutnya untuk kembali ke halaman awal.</p>
+        `;
+      }
+    }
+
+    function go(step) {
+      page = (page + step + totalPages) % totalPages;
+      const tCls = transitions[page % transitions.length];
+      renderPage();
+      applyAnimClass(tCls);
+    }
+
+    function choose(val) {
+      mood = val;
+      if (val === "iya") moodMsg = "Pilihan Iya dipilih: kucing-kucing ikut senang dan melompat!";
+      else if (val === "tidak") moodMsg = "Pilihan Tidak dipilih: kucingnya jadi sedi :c";
+      else if (val === "peluk") moodMsg = "Pilihan Peluk dipilih: pelukan hangat dan gemas buat kamu!";
+      else moodMsg = "Pilihan Santai dipilih: tarik napas pelan dan rehat dulu ya.";
+      renderPage();
+      applyAnimClass("anim-float");
+    }
+
+    function setWish(txt) {
+      wishText = txt;
+      renderPage();
+      applyAnimClass("anim-float");
+    }
+
+    let actx = null;
+    let bgmLoop = null;
+    let bgmOn = false;
+
+    function playNote(freq, dur = 1.4) {
+      if (!actx) return;
+      const osc = actx.createOscillator();
+      const gain = actx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, actx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.035, actx.currentTime + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(actx.destination);
+      osc.start();
+      osc.stop(actx.currentTime + dur + 0.05);
+    }
+
+    function toggleBgm() {
+      const btn = document.getElementById("bgmBtn");
+      if (!bgmOn) {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === "suspended") actx.resume();
+        const melody = [261.63, 329.63, 392.0, 493.88, 523.25, 392.0];
+        let idx = 0;
+        playNote(melody[idx]);
+        bgmLoop = setInterval(() => {
+          idx = (idx + 1) % melody.length;
+          playNote(melody[idx]);
+        }, 1250);
+        bgmOn = true;
+        btn.textContent = "Backsound: On";
+      } else {
+        clearInterval(bgmLoop);
+        bgmOn = false;
+        btn.textContent = "Backsound: Off";
+      }
+    }
+
+    renderPage();
+  </script>
+</body>
+</html>
